@@ -14,6 +14,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Builder;
 use JeffersonGoncalves\CcpaOptOut\Enums\OptOutAction;
 use JeffersonGoncalves\CcpaOptOut\Enums\OptOutRight;
@@ -130,9 +131,9 @@ class OptOutRecordResource extends Resource
         ];
     }
 
-    public static function canCreate(): bool
+    public static function getCreateAuthorizationResponse(): Response
     {
-        return false;
+        return Response::deny();
     }
 
     public static function getModelLabel(): string
